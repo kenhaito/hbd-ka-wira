@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap');
+
+:root {
+  /* Palette Custom dari Gambar */
+  --chestnut-brown: #543838;
+  --alice-blue: #CFE8FF;
+  
+  /* Warna turunan buat efek bayangan/hover */
+  --chestnut-dark: #3a2525; 
+  --alice-light: #E8F4FF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+  color: var(--chestnut-brown); /* Semua teks otomatis warna coklat */
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  /* Background gradient Alice Blue ke Putih */
+  background: linear-gradient(135deg, var(--alice-blue), var(--alice-light), #FFFFFF, var(--alice-blue));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  /* Shadow pakai warna chestnut transparan */
+  box-shadow: 0 20px 50px rgba(84, 56, 56, 0.15); 
+  text-align: center;
+  border: 4px solid #FFFFFF;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.card-closed {
+  padding: 40px;
+  width: 90%;
+  max-width: 380px;
+}
+
+.card-opened {
+  width: 95%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .card-opened {
+    flex-direction: row;
+    align-items: stretch;
+    text-align: left;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .book-left, .book-right {
+    flex: 1;
+    width: 50%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .book-left {
+    border-right: 3px dashed var(--chestnut-brown);
+    align-items: center;
+    background-color: rgba(207, 232, 255, 0.4); /* Alice Blue transparan */
+    gap: 25px;
+    overflow: hidden; 
+  }
+  
+  .book-right {
+    align-items: stretch;
+  }
+}
+
+h1 {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--chestnut-brown);
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+/* --- CAROUSEL FOTO --- */
+.photo-container {
+    width: 100%;
+    max-width: 250px;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.photo-frame {
+  width: 100%;
+  height: 100%; 
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(84, 56, 56, 0.2);
+  border: 5px solid white;
+  position: absolute; 
+}
+
+.signature {
+  margin-top: 30px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: var(--chestnut-brown);
+  text-align: right;
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* --- MUSIC PLAYER --- */
+.music-player {
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 250px;
+  box-shadow: 0 4px 15px rgba(84, 56, 56, 0.1);
+  border: 1px solid var(--alice-blue);
+}
+
+.album-art {
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--alice-blue);
+}
+
+.play-btn {
+  background: var(--chestnut-brown);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s;
+  animation: pulse-btn 2s infinite; 
+  box-shadow: 0 0 0 rgba(84, 56, 56, 0.4);
+  flex-shrink: 0; 
+}
+
+.play-btn:hover {
+  animation: none;
+  transform: scale(1.1);
+  background: var(--chestnut-dark);
+}
+
+@keyframes pulse-btn {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(84, 56, 56, 0.6); }
+  70% { transform: scale(1.0); box-shadow: 0 0 0 6px rgba(84, 56, 56, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(84, 56, 56, 0); }
+}
+
+/* --- TOMBOL BUKA SEKARANG --- */
+.btn-open {
+  background: linear-gradient(135deg, var(--chestnut-brown) 0%, var(--chestnut-dark) 100%);
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin: 20px auto 0 auto; 
+  box-shadow: 0 10px 20px rgba(84, 56, 56, 0.3);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-open:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 25px rgba(84, 56, 56, 0.5);
+}
